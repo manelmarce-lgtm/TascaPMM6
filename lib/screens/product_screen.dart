@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:productes_app/widgets/widgets.dart';
 
 import '../ui/input_decorations.dart';
@@ -31,8 +32,17 @@ class ProductScreen extends StatelessWidget {
                   top: 60,
                   right: 20,
                   child: IconButton(
-                    onPressed: () {
+                    onPressed: () async {
                       //TODO: Implementar funcionalitat de cercar imatge de la galeria
+                      final ImagePicker _picker = ImagePicker();
+                      final XFile? photo = await _picker.pickImage(source: ImageSource.gallery);
+
+                      if (photo == null) {
+                        print('No s ha seleccionat cap imatge');
+                      } else{
+                        print('Imatge seleccionada: ${photo.path}');
+                        //productsService.updateSelectedProductImage(photo.path);
+                      }
                     },
                     icon: Icon(
                       Icons.camera_alt_outlined,
