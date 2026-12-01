@@ -13,6 +13,7 @@ class Product {
   String? picture;
   int price;
 
+  String? id;
   factory Product.fromJson(String str) => Product.fromMap(json.decode(str));
 
   String toJson() => json.encode(toMap());
