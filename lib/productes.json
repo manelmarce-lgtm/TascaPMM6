@@ -1,0 +1,16 @@
+{
+  "products": {
+    "asd456": {
+      "avaliable": false,
+      "name": "RTX 3090",
+      "picture": "https://upload.wikimedia.org/wikipedia/commons/4/48/RTX_3090_Founders_Edition.jpg",
+      "price": 2999
+    },
+    "qwe123": {
+      "avaliable": true,
+      "name": "PC Gamer",
+      "picture": "https://t3.ftcdn.net/jpg/16/62/21/80/360_F_1662218071_OD3rZOaQJswDJIFAlv6yqpc9TyNgorz9.jpg",
+      "preu": 499
+    }
+  }
+}
