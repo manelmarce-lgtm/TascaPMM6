@@ -14,15 +14,19 @@ class ProductsService extends ChangeNotifier{
   bool isLoading = true;
 
   Future loadProducts() async {
+    isLoading = true;
+    notifyListeners();
+
     final url = Uri.https(_baseUrl, 'products.json');
     final resp = await http.get(url);
-    
+
     final Map<String, dynamic> productsMap = json.decode(resp.body);
     productsMap.forEach((key, value) {
       final tempProduct = Product.fromMap(value);
       tempProduct.id = key;
       this.products.add(tempProduct);
     });
+
     isLoading = false;
     notifyListeners();
   }
