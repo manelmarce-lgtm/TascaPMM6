@@ -9,8 +9,14 @@ class ProductFormProvider extends ChangeNotifier {
   ProductFormProvider(this.tempProduct);
 
   bool isValidForm() {
-    
+
     return formKey.currentState?.validate() ?? false;
+  }
+
+
+  void updateAvailability(bool available) {
+    tempProduct.available = available;
+    notifyListeners();
   }
 
 }

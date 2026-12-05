@@ -144,9 +144,7 @@ class _ProductForm extends StatelessWidget {
                 value: tempProduct.available,
                 title: Text('Disponible'),
                 activeColor: Colors.indigo,
-                onChanged: (value) {
-                  //TODO: Implementar
-                },
+                onChanged: (value) =>productForm.updateAvailability,
               ),
               SizedBox(height: 30),
             ],
