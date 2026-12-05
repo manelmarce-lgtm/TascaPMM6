@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:productes_app/services/products_service.dart';
 import 'package:productes_app/widgets/widgets.dart';
+import 'package:provider/provider.dart';
 
 import '../ui/input_decorations.dart';
 
@@ -9,13 +11,15 @@ class ProductScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final productService = Provider.of<ProductsService>(context);
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
           children: [
             Stack(
               children: [
-                ProductImage(),
+                ProductImage(url: productService.selectedProduct.picture),
                 Positioned(
                   top: 60,
                   left: 20,
