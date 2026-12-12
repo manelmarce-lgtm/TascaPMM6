@@ -12,6 +12,7 @@ class ProductsService extends ChangeNotifier{
     this.loadProducts();
   }
   bool isLoading = true;
+  bool isSaving = false;
 
   Future loadProducts() async {
     isLoading = true;
@@ -29,5 +30,40 @@ class ProductsService extends ChangeNotifier{
 
     isLoading = false;
     notifyListeners();
+  }
+
+  Future saveOrCreateProduct(Product product) async {
+    isLoading = true;
+    notifyListeners();
+
+    if(product.id == null){
+      await this.createProduct(product);
+    } else {
+      await this.updateProduct(product);
+    }
+
+    isLoading = false;
+    notifyListeners();
+  }
+
+  Future<String> updateProduct(Product product) async {
+    final url = Uri.https(_baseUrl, 'products/${product.id}.json');
+    final resp = await http.put(url, body: product.toJson());
+    final decodedData = resp.body;
+    
+    final index = this.products.indexWhere((element) => element.id == product.id);
+    this.products[index] = product;
+
+    return product.id!;
+  }
+
+  Future<String> createProduct(Product product) async {
+    final url = Uri.https(_baseUrl, 'products.json');
+    final resp = await http.post(url, body: product.toJson());
+    final decodedData = json.decode(resp.body);
+    product.id = decodedData['name'];
+    this.products.add(product);
+
+    return product.id!;
   }
 }
