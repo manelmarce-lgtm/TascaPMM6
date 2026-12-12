@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:productes_app/models/products.dart';
 import 'package:productes_app/screens/screens.dart';
 import 'package:productes_app/services/services.dart';
 import 'package:productes_app/widgets/widgets.dart';
@@ -29,7 +30,14 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          productsService.selectedProduct = new Product(
+            available: true,
+            name: '',
+            price: 0,
+          );
+          Navigator.of(context).pushNamed('product');
+        },
         child: const Icon(Icons.add),
       ),
     );
